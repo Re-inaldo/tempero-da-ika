@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Cart System ---
     let cart = [];
-    
+
     const cartItemsContainer = document.getElementById('cart-items');
     const totalPriceEl = document.getElementById('total-price');
     const cartCountEl = document.getElementById('cart-count');
@@ -49,15 +49,15 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', (e) => {
             const name = e.target.closest('.add-to-cart').getAttribute('data-name');
             const price = parseFloat(e.target.closest('.add-to-cart').getAttribute('data-price'));
-            
+
             addToCart(name, price);
-            
+
             // Visual feedback on button
             const originalText = button.innerHTML;
             button.innerHTML = '<i class="fa-solid fa-check"></i> Adicionado';
             button.style.backgroundColor = 'var(--primary)';
             button.style.color = 'white';
-            
+
             setTimeout(() => {
                 button.innerHTML = originalText;
                 button.style.backgroundColor = 'transparent';
@@ -68,20 +68,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function addToCart(name, price) {
         const existingItem = cart.find(item => item.name === name);
-        
+
         if (existingItem) {
             existingItem.quantity += 1;
         } else {
             cart.push({ name, price, quantity: 1 });
         }
-        
+
         updateCartUI();
     }
 
     function updateCartUI() {
         // Clear current container
         cartItemsContainer.innerHTML = '';
-        
+
         if (cart.length === 0) {
             cartItemsContainer.innerHTML = `
                 <div class="empty-cart">
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cart.length === 0) return;
 
         let message = "Olá! Gostaria de fazer o seguinte pedido no *Tempero da Ika*:%0A%0A";
-        
+
         let total = 0;
         cart.forEach(item => {
             const itemTotal = item.price * item.quantity;
@@ -174,9 +174,9 @@ document.addEventListener('DOMContentLoaded', () => {
         message += "Fico no aguardo para informar o endereço e pagamento!";
 
         // Use a dummy professional number or empty number for demo
-        const phone = "5500000000000"; 
+        const phone = "5524993330299";
         const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
-        
+
         window.open(whatsappUrl, '_blank');
     });
 });
